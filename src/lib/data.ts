@@ -1,0 +1,100 @@
+import type { Project, Skill } from "@/types";
+
+export const PERSONAL_INFO = {
+  name: "Matías",
+  fullName: "Matías Guajardo Donoso",
+  title: "Desarrollador Frontend",
+  description:
+    "Construyo experiencias web modernas, rápidas y accesibles. Especializado en React, TypeScript y Next.js. Uso IA (LLMs) como herramienta de programación para desarrollar más rápido y con mejor calidad.",
+  email: "bdonosodev@gmail.com",
+  location: "Chile",
+  github: "https://github.com/bcodedonoso",
+  linkedin: "https://www.linkedin.com/in/matiasguajardodonoso/",
+  instagram: "https://www.instagram.com/aracnojitsu/",
+} as const;
+
+export const PROJECTS: Project[] = [
+  {
+    id: "karen-journalist",
+    title: "Karen Journalist",
+    description:
+      "Blog / portafolio editorial con CMS completo. Editor WYSIWYG con Tiptap, autenticación, almacenamiento de imágenes en Supabase Storage, PWA instalable y modo oscuro.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Tiptap"],
+    liveUrl: "https://www.karenjournalist.cl/",
+    image: "/projects/karen-journalist.png",
+  },
+  {
+    id: "master-sushi",
+    title: "Master Brunch",
+    description:
+      "Plataforma de pedidos online + sistema de gestión para restaurante. Menú digital con carrito persistente, caja con pago mixto y delivery, apps PWA por sección (Caja, Cocina, Admin) y dashboard de ventas con gráficos.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Zod"],
+    liveUrl: "https://master-sushi-ten.vercel.app/",
+    image: "/projects/master-sushi.png",
+  },
+  {
+    id: "kong-tattoo",
+    title: "Kong Tattoo",
+    description:
+      "Sitio para estudio de tatuajes con agendamiento de horas, tienda online y panel de administración con blog y CMS (Supabase).",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Tiptap"],
+    liveUrl: "https://www.kongtatus.cl/",
+    image: "/projects/kong-tattoo.png",
+  },
+  {
+    id: "klbza",
+    title: "Klbza",
+    description:
+      "Tienda online de mermeladas artesanales de Valparaíso. Catálogo de productos, carrito de compras y checkout con Mercado Pago. Actualmente en desarrollo.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Mercado Pago"],
+    liveUrl: "https://klbza.cl/",
+    image: "/projects/klbza.png",
+  },
+  {
+    id: "litoral-acustica",
+    title: "Litoral Acústica",
+    description:
+      "Tienda online de paneles acústicos de madera maciza hechos a mano. Catálogo de productos, cotizador, carrito de compras y checkout con Flow.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Flow"],
+    liveUrl: "https://www.litoralacustica.cl/",
+    image: "/projects/litoral-acustica.png",
+  },
+];
+
+export const SKILLS: Skill[] = [
+  { name: "React", category: "frontend" },
+  { name: "Next.js", category: "frontend" },
+  { name: "TypeScript", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "HTML5", category: "frontend" },
+  { name: "CSS3", category: "frontend" },
+  { name: "AI-Assisted Development", category: "other" },
+  { name: "Prompt Engineering", category: "other" },
+  { name: "Node.js", category: "backend" },
+  { name: "PostgreSQL", category: "backend" },
+  { name: "REST APIs", category: "backend" },
+  { name: "GraphQL", category: "backend" },
+  { name: "Git", category: "tools" },
+  { name: "Docker", category: "tools" },
+  { name: "Vercel", category: "tools" },
+  { name: "Figma", category: "tools" },
+  { name: "VS Code", category: "tools" },
+  { name: "Linux", category: "tools" },
+];
+
+export const SKILL_CATEGORIES = {
+  frontend: "Frontend",
+  backend: "Backend",
+  tools: "Herramientas",
+  other: "IA para programar",
+} as const;
+
+export const TECH_STACK = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Node.js",
+  "PostgreSQL",
+  "Vercel",
+] as const;
