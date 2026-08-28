@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { Scan, X, CheckCircle, Cpu, Zap, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +15,10 @@ export function AIScanner() {
   const [isScanning, setIsScanning] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [scanLineY, setScanLineY] = useState(0);
-  const [hasScanned, setHasScanned] = useState(false);
-
-  useEffect(() => {
-    const scanned = localStorage.getItem("portfolio-ai-scanned");
-    if (scanned) setHasScanned(true);
-  }, []);
+  const [hasScanned, setHasScanned] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !!localStorage.getItem("portfolio-ai-scanned");
+  });
 
   const startScan = useCallback(() => {
     if (isScanning || showResults) return;
