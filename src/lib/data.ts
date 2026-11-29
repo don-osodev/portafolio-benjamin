@@ -15,6 +15,40 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "filo-el-teorico",
+    title: "Filo el Teórico",
+    description:
+      "Plataforma para preparar el examen teórico de licencia clase B en Chile. El Libro para la Conducción capítulo por capítulo, simulacros de 35 preguntas con tiempo, corrección con explicación y progreso guardado. Login con Google.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Google OAuth"],
+    liveUrl: "https://filoelteorico.cl/",
+    image: "/projects/filo-el-teorico.jpg",
+  },
+  {
+    id: "kila-web",
+    title: "KILA Central — Sitio web",
+    description:
+      "Sitio de la escuela de artes marciales KILA Central: programas, horario, planes y contacto. Incluye panel de administración para gestionar clases, alumnos y asistencia con QR.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+    liveUrl: "https://www.kilacollective.cl/",
+    image: "/projects/kila-web.jpg",
+  },
+  {
+    id: "kila-app",
+    title: "KILA Central — App",
+    description:
+      "App móvil (iOS y Android) para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial con QR para el check-in, notificaciones push y panel de administración. En pruebas.",
+    tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+    image: "/projects/kila-app.jpg",
+  },
+  {
+    id: "maitta",
+    title: "Maitta",
+    description:
+      "App gratuita para la comunidad de BJJ en Chile (iOS y Android): registro de entrenos con racha semanal, open mats de academias verificadas con reserva de cupos, graduaciones validadas por profes e historias para Instagram. En desarrollo.",
+    tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+    image: "/projects/maitta.jpg",
+  },
+  {
     id: "karen-journalist",
     title: "Karen Journalist",
     description:
@@ -40,15 +74,6 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Tiptap"],
     liveUrl: "https://www.kongtatus.cl/",
     image: "/projects/kong-tattoo.png",
-  },
-  {
-    id: "klbza",
-    title: "Klbza",
-    description:
-      "Tienda online de mermeladas artesanales de Valparaíso. Catálogo de productos, carrito de compras y checkout con Mercado Pago. Actualmente en desarrollo.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Mercado Pago"],
-    liveUrl: "https://klbza.cl/",
-    image: "/projects/klbza.png",
   },
   {
     id: "litoral-acustica",

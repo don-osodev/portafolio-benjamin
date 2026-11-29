@@ -15,7 +15,7 @@ export function Projects() {
           Proyectos
         </h2>
         <p className="mt-4 text-base text-muted">
-          Proyectos reales construidos con Next.js.
+          Sitios web y apps móviles reales.
         </p>
       </div>
 
