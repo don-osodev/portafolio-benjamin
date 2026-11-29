@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     id: "kila-web",
     title: "KILA Central — Sitio web",
     description:
-      "Sitio de la escuela de artes marciales KILA Central: programas, horario, planes y contacto. Incluye panel de administración para gestionar clases, alumnos y asistencia con QR.",
+      "Sitio de la escuela de artes marciales KILA Central: programas, horario, planes y contacto. Incluye panel de administración para gestionar clases, alumnos y asistencia.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
     liveUrl: "https://www.kilacollective.cl/",
     image: "/projects/kila-web.jpg",
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     id: "kila-app",
     title: "KILA Central — App",
     description:
-      "App móvil (iOS y Android) para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial con QR para el check-in, notificaciones push y panel de administración. En pruebas.",
+      "App móvil (iOS y Android) para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. En pruebas.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
     image: "/projects/kila-app.jpg",
   },
