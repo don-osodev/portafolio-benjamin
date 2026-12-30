@@ -47,7 +47,10 @@ export function Perchero() {
 
   return (
     <>
-      <div className="percha mt-8 sala:mt-1">
+      <p className="mt-3 px-5 text-lg font-bold lg:px-10 sala:hidden">
+        Proyecto {activo + 1} de {PROJECTS.length}
+      </p>
+      <div className="percha mt-2 sala:mt-1">
         <div ref={percha} className="sin-barra relative flex gap-1 overflow-x-auto px-3 pb-3 lg:px-6 sala:gap-1.5 sala:px-8">
           {PROJECTS.map((p, i) => (
             <button
@@ -76,14 +79,18 @@ export function Perchero() {
           >
             <article>
               {p.image && (
-                <div className="relative aspect-[16/10] overflow-hidden sala:aspect-[2/1] bg-noche">
-                  <Image
-                    src={p.image}
-                    alt={`Pantalla de ${p.title}`}
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 1023px) 85vw, 448px"
-                  />
+                <div className="relative aspect-[5/4] overflow-hidden bg-noche lg:aspect-[16/10] sala:aspect-[2/1]">
+                  <picture>
+                    {/* En celular se muestra la versión celular del proyecto, que sí se alcanza a leer */}
+                    <source media="(max-width: 63.99rem)" srcSet={`/projects/movil/${p.id}.jpg`} />
+                    <Image
+                      src={p.image}
+                      alt={`Pantalla de ${p.title}`}
+                      fill
+                      className="object-cover object-top"
+                      sizes="(max-width: 1023px) 85vw, 448px"
+                    />
+                  </picture>
                 </div>
               )}
               <h3 className="mt-4 font-letrero text-4xl font-extrabold leading-none">{p.title}</h3>
