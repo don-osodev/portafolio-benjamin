@@ -28,11 +28,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bdonoso.dev"),
-  title: "Matías Guajardo Donoso — Frontend Developer",
+  title: "Matías Guajardo Donoso — Full Stack Developer",
   description:
-    "Portafolio de Matías Guajardo Donoso — Desarrollador Frontend especializado en React, TypeScript, Next.js, con IA como herramienta de programación.",
+    "Portafolio de Matías Guajardo Donoso — Desarrollador Full Stack especializado en React, TypeScript, Next.js, con IA como herramienta de programación.",
   keywords: [
     "desarrollador",
+    "full stack",
     "frontend",
     "react",
     "next.js",
@@ -47,9 +48,9 @@ export const metadata: Metadata = {
     apple: "/avatar.png",
   },
   openGraph: {
-    title: "Matías Guajardo Donoso — Frontend Developer",
+    title: "Matías Guajardo Donoso — Full Stack Developer",
     description:
-      "Portafolio de Matías Guajardo Donoso — Desarrollador Frontend especializado en React, TypeScript, Next.js, con IA como herramienta de programación.",
+      "Portafolio de Matías Guajardo Donoso — Desarrollador Full Stack especializado en React, TypeScript, Next.js, con IA como herramienta de programación.",
     type: "website",
     locale: "es_ES",
     url: "https://bdonoso.dev",

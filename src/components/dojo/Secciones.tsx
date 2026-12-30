@@ -22,7 +22,7 @@ export function Entrada() {
           Matías Guajardo Donoso
         </h1>
         <p className="mt-3 max-w-[34ch] text-lg leading-snug lg:text-2xl">
-          Desarrollador frontend. Hago sitios y apps rápidos con React, TypeScript y Next.js.
+          Desarrollador full stack. Hago sitios y apps rápidos con React, TypeScript y Next.js.
         </p>
         <div className="mt-4 flex gap-3">
           <a href="#proyectos" className="boton bg-azul text-white">
