@@ -1,4 +1,4 @@
-import { COLOR_PERSONAJE, GI, KIMONO, PERSONAJE, type ColorGi } from "@/lib/kimono";
+import { BUG, COLOR_BUG, COLOR_PERSONAJE, GI, KIMONO, PERSONAJE, type ColorGi } from "@/lib/kimono";
 
 // Un path por color: cada tramo horizontal de píxeles iguales es un rectángulo.
 function trazar(filas: readonly string[]) {
@@ -13,6 +13,7 @@ function trazar(filas: readonly string[]) {
 
 const TRAZOS_KIMONO = trazar(KIMONO);
 const TRAZOS_PERSONAJE = trazar(PERSONAJE);
+const TRAZOS_BUG = trazar(BUG);
 
 interface KimonoProps {
   gi: ColorGi;
@@ -44,6 +45,16 @@ export function Personaje({ titulo, className }: { titulo?: string; className?: 
     >
       {TRAZOS_PERSONAJE.map(([letra, d]) => (
         <path key={letra} d={d} fill={COLOR_PERSONAJE[letra]} />
+      ))}
+    </svg>
+  );
+}
+
+export function Bug({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 13 12" shapeRendering="crispEdges" aria-hidden className={className}>
+      {TRAZOS_BUG.map(([letra, d]) => (
+        <path key={letra} d={d} fill={COLOR_BUG[letra]} />
       ))}
     </svg>
   );

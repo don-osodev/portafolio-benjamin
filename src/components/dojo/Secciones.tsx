@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PERSONAL_INFO, SKILLS, SOBRE_MI, TECH_STACK } from "@/lib/data";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
-import { Kimono, Personaje } from "./Kimono";
+import { Bug, Kimono, Personaje } from "./Kimono";
 import { Perchero } from "./Perchero";
 
 const REDES = [
@@ -37,6 +37,14 @@ export function Entrada() {
         titulo="Matías en pixel art, con kimono blanco"
         className="absolute bottom-0 left-1/2 w-[min(112vw,54svh)] max-w-none -translate-x-1/2 bajo:left-auto bajo:right-5 bajo:w-[86svh] bajo:translate-x-0 lg:left-auto lg:right-10 lg:w-[min(46vw,80svh)] lg:translate-x-0 sala:hidden"
       />
+      {/* En celular el minijuego se ofrece aquí, al lado de la cabeza; en computador, en Sobre mí */}
+      <Link
+        href="/juego"
+        className="absolute bottom-[calc(min(112vw,54svh)*0.56)] right-3 z-10 flex flex-col items-center bajo:bottom-[42svh] bajo:right-[calc(86svh+1.5rem)] lg:hidden"
+      >
+        <Bug className="w-12 [animation-duration:1.6s] motion-safe:animate-bounce bajo:hidden" />
+        <span className="boton bg-tinta text-white">Jugar</span>
+      </Link>
     </section>
   );
 }
@@ -104,6 +112,11 @@ export function SobreMi() {
             </p>
           ))}
           <p className="col-span-2 mt-4">Vivo en {PERSONAL_INFO.location}.</p>
+          <p className="mt-6 hidden lg:block">
+            <Link href="/juego" className="boton bg-azul text-white">
+              Jugar al minijuego
+            </Link>
+          </p>
         </div>
       </div>
     </section>

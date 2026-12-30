@@ -345,6 +345,8 @@ export async function crearEscena(canvas: HTMLCanvasElement, forzar: boolean) {
   }
 
   function leerScroll() {
+    // Al cambiar de página puede llegar un scroll cuando las secciones ya no están
+    if (!canvas.isConnected) return;
     const topes = SECCIONES.map((s) => document.getElementById(s.id)!.offsetTop);
     const y = window.scrollY + 1;
     const i = Math.max(0, topes.findLastIndex((tope) => y >= tope));

@@ -97,3 +97,21 @@ export const COLOR_PERSONAJE: Record<string, string> = {
   k: "#1b1a20",
   n: "#c0916f",
 };
+
+// Bug del minijuego: de frente y cabeza abajo, porque viene cayendo
+export const BUG = [
+  "....rrkrr....",
+  "...rrrkrrr...",
+  "k.rrrrkrrrr.k",
+  ".krrorkrorrk.",
+  "..rrrrkrrrr..",
+  "kkrrorkrorrkk",
+  "..rrrrkrrrr..",
+  ".k.kkkkkkk.k.",
+  "k..kwkkkwk..k",
+  "....kkkkk....",
+  "...k.....k...",
+  "..k.......k..",
+];
+
+export const COLOR_BUG: Record<string, string> = { r: "#d3222a", o: "#8f1418", k: "#0d0e12", w: "#ffffff" };
