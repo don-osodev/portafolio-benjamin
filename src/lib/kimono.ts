@@ -49,28 +49,30 @@ export const GI = {
 
 export type ColorGi = keyof typeof GI;
 
-// La cara va en la misma grilla y con colores planos, igual que el kimono.
-// h pelo · j brillo · k trazo · f piel · g sombra · e oreja · m mejilla · w ojo · n cuello · r lycra
+// La cabeza va en la misma grilla y con colores planos, igual que el kimono: de medio lado y sin boca.
+// h pelo · j brillo · d pelo en sombra · k ojos · f piel · i luz · g sombra · e y n sombra fuerte · r lycra
 const CABEZA = [
-  "..................hhhhhhhh..................",
-  "................hhhhhhhhhhhh................",
-  "...............hhhhhhjjjjhhhh...............",
-  "..............hhhhhhjjjjjjhhhh..............",
-  "..............hhhhhhhhhhhhhhhh..............",
-  ".............hhhhhhhhhhhhhhkhhh.............",
-  ".............hhhhhhhhhhhhkkfkhh.............",
-  ".............hhkkkkhhkkkkffffkh.............",
-  ".............hkffffkkfffffffffh.............",
-  ".............hffkkkffffffkkkffh.............",
-  "...........eehffffffffffffffffhee...........",
-  "...........efhffwkkffffffkkwffhfe...........",
-  "...........efgffwkkffffffkkwffgfe...........",
-  "...........efgmmfffffeefffffmmgfe...........",
-  "............eeggfkwwwwwwwwkfggee............",
-  "...............gffkwwwwwwkffg...............",
-  "...............ggffkkkkkkffgg...............",
-  "................gggffffffggg................",
-  ".................gggggggggg.................",
+  "................hhhhhhhhhhh.................",
+  ".............hhhhhhhhhhhhhhhh...............",
+  "............hhhhhjjjjjjhhhhhhh..............",
+  "...........hhhhjjjjjjjhhhhhhhhh.............",
+  "...........hhhjjjhhhhhhhhhhhhhh.............",
+  "...........hhhhhhhhhhhhhjjjhddd.............",
+  "...........hhhhhhhhhhhhhhhhhddd.............",
+  "...........hhhhhfffhhhhhhhhhddd.............",
+  "...........hhiifffffffhhhhhhddd.............",
+  "............iiifffffffggddhhddd.............",
+  "............iikkffffkkggddhhddd.............",
+  "............iikkffffkkgggggghhh.............",
+  "............iikkffffkkggggeghhh.............",
+  "............iikkffffkkggggeghhh.............",
+  "............iiifffffffgggegghhh.............",
+  "............iiifffffffggggeehhh.............",
+  "............iiifffffffggggeedd..............",
+  "............iiifffffffggggeeee..............",
+  "............ffffffffffgggeeeee..............",
+  "............ffffffffffeeeeee................",
+  ".............gggggeeeeeeee..................",
   "................clnnnnnnnnlc................",
   ".............bcccclnnnnnnnlcclb.............",
 ];
@@ -78,20 +80,20 @@ const CABEZA = [
 /** Matías con el kimono puesto: la cabeza reemplaza el cuello vacío y la lycra tapa el escote. */
 export const PERSONAJE = [
   ...CABEZA,
-  ...KIMONO.slice(3, 23).map((f) => f.replace(/l(\.+)l/, (_, v: string) => `l${"r".repeat(v.length)}l`)),
+  ...KIMONO.slice(3, 21).map((f) => f.replace(/l(\.+)l/, (_, v: string) => `l${"r".repeat(v.length)}l`)),
 ];
 
 export const COLOR_PERSONAJE: Record<string, string> = {
   ...GI.blanco,
   p: "#2563eb",
-  h: "#264fa6",
-  j: "#3f72db",
-  k: "#17357a",
-  f: "#c3d3f7",
-  g: "#a3bbf0",
-  e: "#7f9de2",
-  m: "#7f9de2",
-  w: "#ffffff",
-  n: "#8aa6e6",
   r: "#17357a",
+  f: "#e6b48c",
+  i: "#eabe9c",
+  g: "#d5a47f",
+  e: "#c0916f",
+  h: "#33261f",
+  j: "#4e423c",
+  d: "#271d18",
+  k: "#1b1a20",
+  n: "#c0916f",
 };
