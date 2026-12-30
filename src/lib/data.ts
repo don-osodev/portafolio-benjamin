@@ -58,13 +58,13 @@ export const PROJECTS: Project[] = [
     image: "/projects/karen-journalist.png",
   },
   {
-    id: "master-sushi",
-    title: "Master Brunch",
+    id: "montier-coffee",
+    title: "Montier Coffee",
     description:
-      "Plataforma de pedidos online + sistema de gestión para restaurante. Menú digital con carrito persistente, caja con pago mixto y delivery, apps PWA por sección (Caja, Cocina, Admin) y dashboard de ventas con gráficos.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Zod"],
-    liveUrl: "https://master-sushi-ten.vercel.app/",
-    image: "/projects/master-sushi.png",
+      "Tienda online de café de especialidad tostado en Chile. Catálogo con ficha de cada café, carrito, envío calculado por región, pago con Flow, correos de confirmación y panel de administración para productos y pedidos.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Flow"],
+    liveUrl: "https://www.montiercoffee.cl/",
+    image: "/projects/montier-coffee.jpg",
   },
   {
     id: "kong-tattoo",
