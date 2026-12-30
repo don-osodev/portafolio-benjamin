@@ -96,7 +96,7 @@ export function Perchero() {
                   rel="noopener noreferrer"
                   className="boton mt-4 bg-azul text-white"
                 >
-                  Visitar {p.title.split(" — ")[0]}
+                  {p.liveUrl.includes("apps.apple.com") ? "Ver en App Store" : `Visitar ${p.title.split(" — ")[0]}`}
                 </a>
               )}
             </article>

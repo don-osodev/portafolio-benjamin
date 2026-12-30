@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PARCHES, PERSONAL_INFO, SKILLS } from "@/lib/data";
+import { PERSONAL_INFO, SKILLS, SOBRE_MI, TECH_STACK } from "@/lib/data";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { Kimono, Personaje } from "./Kimono";
 import { Perchero } from "./Perchero";
@@ -11,7 +11,7 @@ const REDES = [
 ] as const;
 
 const TAMBIEN = SKILLS.map((s) => s.name).filter(
-  (n) => !PARCHES.includes(n)
+  (n) => !TECH_STACK.includes(n)
 );
 
 export function Entrada() {
@@ -22,7 +22,7 @@ export function Entrada() {
           Matías Guajardo Donoso
         </h1>
         <p className="mt-3 max-w-[34ch] text-lg leading-snug lg:text-2xl">
-          Desarrollador full stack. Hago sitios y apps rápidos con React, TypeScript y Next.js.
+          Desarrollador full stack. Hago tiendas online, sitios con panel propio y apps móviles.
         </p>
         <div className="mt-4 flex gap-3">
           <a href="#proyectos" className="boton bg-azul text-white">
@@ -47,7 +47,7 @@ export function Proyectos() {
       <div className="sala:ml-auto sala:mr-10 sala:w-[30rem] sala:bg-white sala:py-6">
         <div className="px-5 lg:px-10 sala:px-8">
           <h2 className="titular text-7xl lg:text-8xl sala:text-7xl">Proyectos</h2>
-          <p className="mt-2 text-lg">Sitios web y apps móviles reales.</p>
+          <p className="mt-2 text-lg">Tiendas online, sitios con panel y dos apps en la App Store.</p>
         </div>
         <Perchero />
       </div>
@@ -66,7 +66,7 @@ export function Stack() {
         <div className="relative -mx-5 mt-8 lg:mx-0 lg:mt-0 sala:sr-only">
           <Kimono gi="blanco" className="w-full" />
           <ul className="absolute inset-x-[21%] bottom-[7%] top-[30%] flex flex-wrap content-center items-center justify-center gap-2">
-            {PARCHES.map((t) => (
+            {TECH_STACK.map((t) => (
               <li key={t} className="parche">
                 {t}
               </li>
@@ -98,15 +98,11 @@ export function SobreMi() {
         </div>
         <div className="mt-8 max-w-[56ch] text-lg leading-normal lg:mt-0 lg:self-end">
           <h2 className="titular text-7xl lg:text-8xl sala:text-7xl">Sobre mí</h2>
-          <p className="mt-4">
-            Soy un desarrollador apasionado por crear soluciones web que combinan diseño limpio con código de
-            alta calidad. Me especializo en el ecosistema React y disfruto trabajando en proyectos que desafían
-            mis habilidades.
-          </p>
-          <p className="mt-4">
-            Además, incorporo IA (LLMs) como herramienta de trabajo en mi flujo de programación, para escribir
-            código más rápido y con mejor calidad.
-          </p>
+          {SOBRE_MI.map((p) => (
+            <p key={p} className="mt-4">
+              {p}
+            </p>
+          ))}
           <p className="mt-4">Vivo en {PERSONAL_INFO.location}.</p>
         </div>
       </div>

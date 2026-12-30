@@ -8,7 +8,7 @@ import { PERSONAL_INFO, PROJECTS, TECH_STACK } from "@/lib/data";
 const COMMANDS: Record<string, string> = {
   help: `Comandos disponibles:\n  quien-es     → Información sobre Matías\n  proyectos    → Lista de proyectos\n  skills       → Tecnologías principales\n  contacto     → Información de contacto\n  experiencia  → Enfoque y especialidades\n  clear        → Limpiar terminal`,
 
-  "quien-es": `Matías Guajardo Donoso\nDesarrollador Frontend\nUbicación: ${PERSONAL_INFO.location}\n\nConstruye experiencias web modernas con React, TypeScript y Next.js. Usa IA (LLMs) como herramienta de programación para desarrollar más rápido y con mejor calidad.`,
+  "quien-es": `${PERSONAL_INFO.fullName}\n${PERSONAL_INFO.title}\nUbicación: ${PERSONAL_INFO.location}\n\n${PERSONAL_INFO.description}`,
 
   proyectos: PROJECTS.map((p, i) => `${i + 1}. ${p.title}\n   ${p.tags.join(", ")}`).join("\n\n"),
 
@@ -16,7 +16,7 @@ const COMMANDS: Record<string, string> = {
 
   contacto: `Email: ${PERSONAL_INFO.email}\nLinkedIn: ${PERSONAL_INFO.linkedin}\nGitHub: ${PERSONAL_INFO.github}\nInstagram: ${PERSONAL_INFO.instagram}`,
 
-  experiencia: `Especialidades:\n  • Frontend moderno (React, Next.js, TypeScript)\n  • UI/UX accesible\n  • Arquitectura full-stack con Supabase`,
+  experiencia: `Especialidades:\n  • Tiendas online con pago en línea\n  • Sitios con panel de administración\n  • Apps móviles con React Native\n  • Bases de datos con Supabase`,
 };
 
 const WELCOME = `Bienvenido al asistente de Matías.\nEscribe 'help' para ver los comandos disponibles.\n\nTip: prueba 'quien-es'\n`;

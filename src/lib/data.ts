@@ -3,15 +3,22 @@ import type { Project, Skill } from "@/types";
 export const PERSONAL_INFO = {
   name: "Matías",
   fullName: "Matías Guajardo Donoso",
-  title: "Desarrollador Frontend",
+  title: "Desarrollador Full Stack",
   description:
-    "Construyo experiencias web modernas, rápidas y accesibles. Especializado en React, TypeScript y Next.js. Uso IA (LLMs) como herramienta de programación para desarrollar más rápido y con mejor calidad.",
+    "Hago tiendas online, sitios con panel de administración y apps móviles, desde el diseño hasta la base de datos. Trabajo con React, Next.js, React Native y Supabase.",
   email: "bdonosodev@gmail.com",
   location: "Chile",
   github: "https://github.com/don-osodev",
   linkedin: "https://www.linkedin.com/in/matiasguajardodonoso/",
   instagram: "https://www.instagram.com/aracnojitsu/",
 } as const;
+
+// Texto de "Sobre mí", el mismo en el dojo y en la versión clásica.
+export const SOBRE_MI = [
+  "Soy desarrollador full stack: diseño la interfaz, programo el servidor y armo la base de datos. He hecho tiendas con pago en línea, sitios que cada cliente administra desde su propio panel y dos apps que ya están en la App Store.",
+  "Varios de mis proyectos son para la comunidad del jiu-jitsu, que también practico: Maitta y el sitio y la app de KILA Central.",
+  "Uso IA (LLMs) como herramienta de trabajo para programar más rápido y con mejor calidad.",
+] as const;
 
 // Cinturón que se ve en el sitio: morado, sin grados (cada grado es una cinta blanca).
 export const CINTURON = { color: "#5b2c8c", grados: 0 } as const;
@@ -54,8 +61,9 @@ export const PROJECTS: Project[] = [
     gi: "azul",
     parche: "#6bb35b",
     description:
-      "App móvil (iOS y Android) para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. En pruebas.",
+      "App móvil para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. Disponible en la App Store y en pruebas en Android.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+    liveUrl: "https://apps.apple.com/cl/app/kila-collective/id6832151445",
     image: "/projects/kila-app.jpg",
   },
   {
@@ -64,8 +72,9 @@ export const PROJECTS: Project[] = [
     gi: "blanco",
     parche: "#d8432b",
     description:
-      "App gratuita para la comunidad de BJJ en Chile (iOS y Android): registro de entrenos con racha semanal, open mats de academias verificadas con reserva de cupos, graduaciones validadas por profes e historias para Instagram. En desarrollo.",
+      "App gratuita para la comunidad de BJJ en Chile: registro de entrenos con racha semanal, open mats de academias verificadas con reserva de cupos, graduaciones validadas por profes e historias para Instagram. Disponible en la App Store y pronto en Google Play.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+    liveUrl: "https://maitta.cl/",
     image: "/projects/maitta.jpg",
   },
   {
@@ -142,7 +151,8 @@ export const SKILL_CATEGORIES = {
   other: "IA para programar",
 } as const;
 
-export const TECH_STACK = [
+// También son los parches del kimono en la sección Stack.
+export const TECH_STACK: string[] = [
   "React",
   "Next.js",
   "TypeScript",
@@ -150,7 +160,6 @@ export const TECH_STACK = [
   "Node.js",
   "PostgreSQL",
   "Vercel",
-] as const;
-
-// Parches del kimono en la sección Stack.
-export const PARCHES = [...TECH_STACK, "Supabase", "React Native"];
+  "Supabase",
+  "React Native",
+];

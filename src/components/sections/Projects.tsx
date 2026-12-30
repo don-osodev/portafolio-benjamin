@@ -15,7 +15,7 @@ export function Projects() {
           Proyectos
         </h2>
         <p className="mt-4 text-base text-muted">
-          Sitios web y apps móviles reales.
+          Tiendas online, sitios con panel y dos apps en la App Store.
         </p>
       </div>
 

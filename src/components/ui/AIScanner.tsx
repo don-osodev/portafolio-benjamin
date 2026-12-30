@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const SCAN_RESULTS = [
   { label: "Framework principal", value: "Next.js 16 + React 19", icon: Cpu },
   { label: "Lenguaje", value: "TypeScript 5 (strict mode)", icon: CheckCircle },
-  { label: "Especialidad", value: "Frontend moderno (React/Next.js)", icon: Zap },
+  { label: "Especialidad", value: "Full stack (Next.js + Supabase)", icon: Zap },
   { label: "Calidad de código", value: "Alto — buenas prácticas", icon: Shield },
 ];
 
@@ -148,7 +148,7 @@ export function AIScanner() {
                 Recomendación
               </p>
               <p className="mt-1 text-sm text-muted">
-                Ideal para proyectos frontend con Next.js y TypeScript, desarrollados con IA como herramienta de trabajo. Contactar para más detalles.
+                Ideal para tiendas online, sitios con panel de administración y apps móviles, desarrollados con IA como herramienta de trabajo. Contactar para más detalles.
               </p>
               <a
                 href="#contacto"

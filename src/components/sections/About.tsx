@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { MapPin } from "lucide-react";
-import { PERSONAL_INFO, TECH_STACK } from "@/lib/data";
+import { PERSONAL_INFO, SOBRE_MI, TECH_STACK } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 
 export function About() {
@@ -31,16 +31,9 @@ export function About() {
                 Sobre mí
               </h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted sm:text-base">
-                <p>
-                  Soy un desarrollador apasionado por crear soluciones web que combinan
-                  diseño limpio con código de alta calidad. Me especializo en el
-                  ecosistema React y disfruto trabajando en proyectos que desafían mis
-                  habilidades.
-                </p>
-                <p>
-                  Además, incorporo IA (LLMs) como herramienta de trabajo en mi flujo de
-                  programación, para escribir código más rápido y con mejor calidad.
-                </p>
+                {SOBRE_MI.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
               </div>
               <div className="mt-4 flex items-center gap-2 text-sm text-muted">
                 <MapPin className="h-4 w-4" />
@@ -77,19 +70,19 @@ export function About() {
             <div className="mt-4 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent" />
-                <span className="text-sm text-foreground">Frontend moderno</span>
+                <span className="text-sm text-foreground">Tiendas con pago en línea</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent" />
-                <span className="text-sm text-foreground">Arquitectura full-stack</span>
+                <span className="text-sm text-foreground">Paneles de administración</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent" />
-                <span className="text-sm text-foreground">TypeScript estricto</span>
+                <span className="text-sm text-foreground">Apps móviles</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-2 w-2 rounded-full bg-accent" />
-                <span className="text-sm text-foreground">UI/UX accesible</span>
+                <span className="text-sm text-foreground">Bases de datos</span>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { CINTURON, PARCHES, PROJECTS, SECCIONES } from "@/lib/data";
+import { CINTURON, PROJECTS, SECCIONES, TECH_STACK } from "@/lib/data";
 import { COLOR_PERSONAJE, GI, KIMONO, PERSONAJE } from "@/lib/kimono";
 
 // Sala del dojo en metros. La calle está en z > 0, la fachada en z = 0 y la sala va de z = 0 a z = -18.
@@ -249,7 +249,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, forzar: boolean) {
     let x = 0;
     let y = 0.72;
     const filas: THREE.Mesh[][] = [[]];
-    PARCHES.forEach((t, i) => {
+    TECH_STACK.forEach((t, i) => {
       const parche = texto(t, 0.27, "#ffffff", tonos[i % 3]);
       const ancho = (parche.geometry as THREE.PlaneGeometry).parameters.width;
       if (x + ancho > 1.72) {
