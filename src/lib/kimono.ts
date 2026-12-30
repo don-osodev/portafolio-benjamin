@@ -50,7 +50,7 @@ export const GI = {
 export type ColorGi = keyof typeof GI;
 
 // La cara va en la misma grilla y con colores planos, igual que el kimono.
-// h pelo · j brillo · k trazo · f piel · g sombra · e oreja · m moretón · w ojo · n cuello · r lycra
+// h pelo · j brillo · k trazo · f piel · g sombra · e oreja · m mejilla · w ojo · n cuello · r lycra
 const CABEZA = [
   "..................hhhhhhhh..................",
   "................hhhhhhhhhhhh................",
@@ -61,14 +61,14 @@ const CABEZA = [
   ".............hhhhhhhhhhhhkkfkhh.............",
   ".............hhkkkkhhkkkkffffkh.............",
   ".............hkffffkkfffffffffh.............",
-  ".............hfkkffffffffffkkfh.............",
-  "...........eehffkkkkffffkkkkffhee...........",
-  "...........efgffwkkfffffmkkwmfgfe...........",
-  "...........efgffwkkwffffwkkwmfgfe...........",
-  "...........effgffwwffeeffwwmmgffe...........",
-  "............eeggffffffffffmmggee............",
-  "...............gfffkkkkkfffgg...............",
-  "...............ggfkfffffkfggg...............",
+  ".............hffkkkffffffkkkffh.............",
+  "...........eehffffffffffffffffhee...........",
+  "...........efhffwkkffffffkkwffhfe...........",
+  "...........efgffwkkffffffkkwffgfe...........",
+  "...........efgmmfffffeefffffmmgfe...........",
+  "............eeggfkwwwwwwwwkfggee............",
+  "...............gffkwwwwwwkffg...............",
+  "...............ggffkkkkkkffgg...............",
   "................gggffffffggg................",
   ".................gggggggggg.................",
   "................clnnnnnnnnlc................",
