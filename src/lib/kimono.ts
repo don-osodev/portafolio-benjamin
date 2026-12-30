@@ -1,0 +1,50 @@
+// Kimono en pixel art, a la misma escala del avatar. Se usa como SVG en la página
+// y como vóxeles en la sala 3D. b base · s sombra · l línea · c solapa · p parche
+export const KIMONO = [
+  "..................ssssssss..................",
+  "................blsssssssslb................",
+  ".............bcccclssssssslcclb.............",
+  "..........bbbbbcccl......lccclbbbb..........",
+  "........bbbbbbbccccl.....lcclbbbbbbb........",
+  "......bbbbbbbbbbcccl....lccclbbbbbbbbb......",
+  ".....bbbbbbbbbbbccccl...lccclbbbbbbbbbb.....",
+  "...bbbbbbbbbbbbbbcccl...lcclbbbbbbbbbbbbb...",
+  ".bbbbbbbbbbbbbbbbccccl.lccclbbbbbbbbbbbbbbb.",
+  ".bbbbbbbbbbbbbbbbbccccllccclbbbbbbbbbbbbbbb.",
+  ".bbbbbbbbbbbbbbbbbcccclccclbbbbbbbbbbbbbbbb.",
+  ".bbbbbbbbbbbbbbbbbbccclccclbbbbbbbbbbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbccclccclbbbbbbbblbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbbclccclbbbpppppblbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbbclccclbbbpppppblbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbbblccclbbbpppppblbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbblcccllbbbpppppblbbbbbbb.",
+  ".bbbbbbblbbbbbbbbbbblccclclbbpppppblbbbbbbb.",
+  "bbbbbbbblbbbbbbbbbblcccclcclbbbbbbblbbbbbbbb",
+  "bbbbbbbblbbbbbbbbbblccclccclbbbbbbblbbbbbbbb",
+  "bbbbbbbblbbbbbbbbbblccclcccclbbbbbblbbbbbbbb",
+  "bbbbbbbblbbbbbbbbblccclbcccclbbbbbblbbbbbbbb",
+  "bbbbbbbblbbbbbbbbblccclbccccclbbbbblbbbbbbbb",
+  "bbbbbbbblbbbbbbbblcccclbbcccclbbbbblbbbbbbbb",
+  "bbbbbbb.lbbbbbbbblccclbbbccccclbbbbl.bbbbbbb",
+  "sssssss.lbbbbbbbblccclbbbbbbbbbbbbbl.sssssss",
+  "sssssss.lbbbbbbblcccclbbbbbbbbbbbbbl.sssssss",
+  "sssssss.lbbbbbbblccclbbbbbbbbbbbbbbl.sssssss",
+  "........lbbbbbblcccclbbbbbbbbbbbbbbl........",
+  "........lbbbbbblcccclbbbbbbbbbbbbbbl........",
+  "........lbbbbbblccclbbbbbbbbbbbbbbbl........",
+  "........lbbbbblcccclbbbbbbbbbbbbbbbl........",
+  "........lbbbbblcccclbbbbbbbbbbbbbbbl........",
+  "........lbbbbblccclbbbbbbbbbbbbbbbbl........",
+  "........ssssslcccclsssssssssssssssss........",
+  "........lbbbblcccclbbbbbbbbbbbbbbbbl........",
+  "........lbbblcccclbbbbbbbbbbbbbbbbbl........",
+  "........sssslcccclssssssssssssssssss........",
+] as const;
+
+export const GI = {
+  blanco: { b: "#f1f5fd", s: "#d0dcf4", l: "#96b0e8", c: "#ffffff" },
+  azul: { b: "#2f5fc4", s: "#264fa6", l: "#17357a", c: "#3f72db" },
+  negro: { b: "#262a33", s: "#1c1f26", l: "#0d0e12", c: "#343a46" },
+} as const;
+
+export type ColorGi = keyof typeof GI;

@@ -9,10 +9,12 @@ Archivo de referencia para agentes de código que trabajen en este proyecto.
 
 Este es el **portafolio personal estático** de **Matías Guajardo Donoso** (bdonoso.dev), construido con Next.js 16, React 19, TypeScript y Tailwind CSS 4.
 
-Es un sitio de una sola página (single-page) con tema **oscuro fijo** (dark-only). Las secciones desplazables son: **Hero, Sobre mí, Proyectos, Contacto y Footer**, más una barra de navegación fija. Además, incluye dos widgets flotantes interactivos temáticos de IA:
+La portada es un **dojo de jiu-jitsu** con cinco secciones: **Entrada, Proyectos, Stack, Sobre mí y Contacto**.
 
-- **AIScanner** (esquina inferior izquierda): botón que activa una animación de escaneo y muestra un modal con un "análisis" del portafolio.
-- **TerminalIA** (esquina inferior derecha): terminal simulada con comandos predefinidos para explorar información del portafolio.
+- **Escritorio (≥ 64rem con WebGL2)**: sala 3D en `three`. El lienzo va fijo detrás y la cámara avanza con el scroll. Mientras está activa, `<html>` lleva `data-sala` y las clases usan la variante `sala:`.
+- **Celular, o si el 3D falla**: la misma página sin 3D, con el kimono y el cinturón como menú.
+
+Otras rutas: **`/clasico`** es el portafolio original (tema oscuro, AIScanner y TerminalIA) y debe seguir viéndose igual; **`/planes`** es una página aparte.
 
 El contenido del portafolio (información personal, proyectos, habilidades) se centraliza en `src/lib/data.ts`. Para personalizar el sitio, edita ese archivo.
 
@@ -31,13 +33,14 @@ El contenido del portafolio (información personal, proyectos, habilidades) se c
 | React | 19.2.4 | UI con Server Components por defecto |
 | TypeScript | ^5 | Tipado estricto (`strict: true`) |
 | Tailwind CSS | 4 | Estilos via `@import "tailwindcss"` y `@theme inline` |
-| Framer Motion | ^12.40.0 | Animaciones de entrada (scroll y carga) |
+| three | ^0.188.0 | Sala 3D de la portada (se carga aparte, solo en escritorio) |
+| Framer Motion | ^12.40.0 | Animaciones de `/clasico` |
 | Lucide React | ^1.17.0 | Iconos (`lucide-react`) |
 | clsx + tailwind-merge | latest | Utilidad `cn()` para clases condicionales |
 
 ### Fuentes
 
-Cargadas desde Google Fonts vía `next/font/google`:
+Cargadas desde Google Fonts vía `next/font/google`. La portada usa `Sofia_Sans` y `Sofia_Sans_Extra_Condensed` (en `page.tsx`). `/clasico` y `/planes` usan:
 - `Space_Grotesk` → variable `--font-display`
 - `Geist` → variable `--font-geist-sans` (body)
 - `JetBrains_Mono` → variable `--font-jetbrains-mono` (mono)
@@ -55,13 +58,17 @@ src/
 ├── app/
 │   ├── api/health/route.ts   # Health check API (force-static)
 │   ├── layout.tsx            # Root layout con fuentes y metadata SEO
-│   ├── page.tsx              # Home page que compone Navigation, Hero, About, Projects, Contact, Footer, AIScanner, TerminalIA
+│   ├── page.tsx              # Portada: el dojo
+│   ├── clasico/page.tsx      # Portafolio original
+│   ├── planes/               # Página de planes
 │   ├── globals.css           # Estilos globales, Tailwind v4, tema oscuro, animaciones CSS
 │   └── favicon.ico
 ├── components/
-│   ├── sections/             # Secciones de la página (Hero, About, Projects, Skills, Contact, Footer, Navigation)
+│   ├── dojo/                 # Portada: Secciones, Perchero, Cinturon, Kimono, Sala (monta el 3D) y escena.ts (la sala)
+│   ├── sections/             # Secciones de /clasico (Hero, About, Projects, Skills, Contact, Footer, Navigation)
 │   └── ui/                   # Componentes reutilizables (Container, Section, Badge, SocialIcons, AIScanner, TerminalIA)
 ├── lib/
+│   ├── kimono.ts             # Dibujo del kimono en píxeles, usado en SVG y en 3D
 │   ├── data.ts               # Datos del portafolio (info personal, proyectos, habilidades, tech stack)
 │   └── utils.ts              # Utilidad `cn()` para combinar clases de Tailwind
 └── types/
@@ -131,7 +138,8 @@ El proyecto usa Tailwind CSS 4 con la nueva sintaxis:
 
 - **No uses `@tailwind` directives** (obsoleto en v4).
 - **No uses `var()` en `className`** para colores dinámicos. Usa las utilidades de Tailwind directamente.
-- El tema es **oscuro fijo**. Los colores se definen en `:root` con valores oscuros (`#0a0a0a`, `#fafafa`, etc.). No existe modo claro ni se usa el prefijo `dark:`.
+- Los colores de `:root` (`#0a0a0a`, `#fafafa`, etc.) son de `/clasico` y `/planes`. Los del dojo son `noche`, `azul`, `muro`, `tatami` y `tinta`. No hay modo claro/oscuro.
+- El cinturón es morado y sin grados (`CINTURON` en `data.ts`).
 
 ### Utilidad `cn()`
 
@@ -163,7 +171,7 @@ className={cn("base-class", condition && "conditional-class", className)}
 
 ## Arquitectura de componentes
 
-### Secciones activas (renderizadas en `page.tsx`)
+### Secciones de `/clasico`
 
 1. **Navigation** — barra fija superior con links a Proyectos, Sobre mí, Contacto. Cambia de estilo al hacer scroll. Menú hamburguesa en móvil.
 2. **Hero** — pantalla completa con avatar pixel art, nombre, título, descripción y CTAs.
@@ -179,7 +187,7 @@ className={cn("base-class", condition && "conditional-class", className)}
 
 ### Sección no activa
 
-- **Skills** (`src/components/sections/Skills.tsx`) existe en el repositorio pero **no está importada ni renderizada** en `page.tsx`. Si se desea mostrar, debe importarse y colocarse en el JSX de `page.tsx`.
+- **Skills** (`src/components/sections/Skills.tsx`) existe en el repositorio pero **no está importada ni renderizada** en ninguna página.
 
 ---
 
@@ -216,4 +224,5 @@ Las habilidades se definen como objetos `Skill` con `name` y `category` (`"front
 - Este es un proyecto estático. **No uses APIs del servidor** que requieran runtime de Node.js (como acceso a filesystem o variables de entorno secretas en build time).
 - El contenido está en español; mantén el idioma al agregar nuevas secciones o texto.
 - No agregues dependencias innecesarias; el stack está diseñado para ser ligero.
-- Si agregas una nueva sección, sigue el patrón de usar `<Section id="...">` de `src/components/ui/Section.tsx` para consistencia de padding y contenedor.
+- Para revisar el 3D en un navegador sin tarjeta gráfica, abre `/?3d`.
+- En `/clasico`, si agregas una sección, sigue el patrón de usar `<Section id="...">` de `src/components/ui/Section.tsx` para consistencia de padding y contenedor.

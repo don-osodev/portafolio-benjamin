@@ -8,15 +8,29 @@ export const PERSONAL_INFO = {
     "Construyo experiencias web modernas, rápidas y accesibles. Especializado en React, TypeScript y Next.js. Uso IA (LLMs) como herramienta de programación para desarrollar más rápido y con mejor calidad.",
   email: "bdonosodev@gmail.com",
   location: "Chile",
-  github: "https://github.com/bcodedonoso",
+  github: "https://github.com/don-osodev",
   linkedin: "https://www.linkedin.com/in/matiasguajardodonoso/",
   instagram: "https://www.instagram.com/aracnojitsu/",
 } as const;
+
+// Cinturón que se ve en el sitio: morado, sin grados (cada grado es una cinta blanca).
+export const CINTURON = { color: "#5b2c8c", grados: 0 } as const;
+
+// Orden de las secciones: lo usan el menú y el recorrido de la cámara.
+export const SECCIONES = [
+  { id: "entrada", nombre: "Inicio" },
+  { id: "proyectos", nombre: "Proyectos" },
+  { id: "stack", nombre: "Stack" },
+  { id: "sobre-mi", nombre: "Sobre mí" },
+  { id: "contacto", nombre: "Contacto" },
+] as const;
 
 export const PROJECTS: Project[] = [
   {
     id: "filo-el-teorico",
     title: "Filo el Teórico",
+    gi: "blanco",
+    parche: "#1d4ed8",
     description:
       "Plataforma para preparar el examen teórico de licencia clase B en Chile. El Libro para la Conducción capítulo por capítulo, simulacros de 35 preguntas con tiempo, corrección con explicación y progreso guardado. Login con Google.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Google OAuth"],
@@ -26,6 +40,8 @@ export const PROJECTS: Project[] = [
   {
     id: "kila-web",
     title: "KILA Central — Sitio web",
+    gi: "negro",
+    parche: "#e8502f",
     description:
       "Sitio de la escuela de artes marciales KILA Central: programas, horario, planes y contacto. Incluye panel de administración para gestionar clases, alumnos y asistencia.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
@@ -35,6 +51,8 @@ export const PROJECTS: Project[] = [
   {
     id: "kila-app",
     title: "KILA Central — App",
+    gi: "azul",
+    parche: "#6bb35b",
     description:
       "App móvil (iOS y Android) para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. En pruebas.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
@@ -43,6 +61,8 @@ export const PROJECTS: Project[] = [
   {
     id: "maitta",
     title: "Maitta",
+    gi: "blanco",
+    parche: "#d8432b",
     description:
       "App gratuita para la comunidad de BJJ en Chile (iOS y Android): registro de entrenos con racha semanal, open mats de academias verificadas con reserva de cupos, graduaciones validadas por profes e historias para Instagram. En desarrollo.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
@@ -51,6 +71,8 @@ export const PROJECTS: Project[] = [
   {
     id: "karen-journalist",
     title: "Karen Journalist",
+    gi: "negro",
+    parche: "#f472a0",
     description:
       "Blog / portafolio editorial con CMS completo. Editor WYSIWYG con Tiptap, autenticación, almacenamiento de imágenes en Supabase Storage, PWA instalable y modo oscuro.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Tiptap"],
@@ -60,6 +82,8 @@ export const PROJECTS: Project[] = [
   {
     id: "montier-coffee",
     title: "Montier Coffee",
+    gi: "blanco",
+    parche: "#7c834f",
     description:
       "Tienda online de café de especialidad tostado en Chile. Catálogo con ficha de cada café, carrito, envío calculado por región, pago con Flow, correos de confirmación y panel de administración para productos y pedidos.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Flow"],
@@ -69,6 +93,8 @@ export const PROJECTS: Project[] = [
   {
     id: "kong-tattoo",
     title: "Kong Tattoo",
+    gi: "azul",
+    parche: "#c3372e",
     description:
       "Sitio para estudio de tatuajes con agendamiento de horas, tienda online y panel de administración con blog y CMS (Supabase).",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Tiptap"],
@@ -78,6 +104,8 @@ export const PROJECTS: Project[] = [
   {
     id: "litoral-acustica",
     title: "Litoral Acústica",
+    gi: "blanco",
+    parche: "#b86b32",
     description:
       "Tienda online de paneles acústicos de madera maciza hechos a mano. Catálogo de productos, cotizador, carrito de compras y checkout con Flow.",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Flow"],
@@ -123,3 +151,6 @@ export const TECH_STACK = [
   "PostgreSQL",
   "Vercel",
 ] as const;
+
+// Parches del kimono en la sección Stack.
+export const PARCHES = [...TECH_STACK, "Supabase", "React Native"];

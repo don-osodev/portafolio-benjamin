@@ -11,7 +11,20 @@
   --font-display: var(--font-space-grotesk);
   --font-body: var(--font-geist-sans);
   --font-mono: var(--font-jetbrains-mono);
+
+  /* Dojo (portada) */
+  --color-noche: #0c1533;
+  --color-azul: #2563eb;
+  --color-muro: #e6eae7;
+  --color-tatami: #6f7552;
+  --color-tinta: #10172b;
+  --color-tinta-suave: #4a5268;
+  --font-letrero: var(--fuente-letrero);
+  --font-texto: var(--fuente-texto);
 }
+
+/* sala: → estilos que solo aplican cuando la sala 3D está dibujada detrás */
+@custom-variant sala (html[data-sala] &);
 
 :root {
   --background: #0a0a0a;
@@ -69,3 +82,247 @@ body {
   animation: fadeIn 0.6s ease-out 0.3s forwards;
   opacity: 0;
 }
+
+/* ---------- Dojo ---------- */
+
+.dojo { overflow-x: clip; }
+
+/* Sala 3D: el lienzo va fijo detrás y las secciones dejan pasar los clics */
+.sala-lienzo { display: none; }
+html[data-sala] .dojo { background: var(--color-noche); }
+html[data-sala] .sala-lienzo {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+html[data-sala] .sala-lienzo[data-lista] { opacity: 1; }
+html[data-sala] .dojo main { position: relative; pointer-events: none; }
+html[data-sala] .dojo main :is(a, button, ol, .percha) { pointer-events: auto; }
+
+.titular {
+  font-family: var(--fuente-letrero), sans-serif;
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.boton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition: transform 140ms ease-out;
+}
+.boton:active { transform: scale(0.97); }
+
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
+
+/* Perchero: un tubo y los kimonos colgando de él */
+.percha { position: relative; }
+.percha::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem 0 auto;
+  height: 0.5rem;
+  background: var(--color-tinta);
+}
+.gancho {
+  position: relative;
+  padding-top: 2rem;
+  transform-origin: 50% 1rem;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.gancho::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(50% - 0.1875rem);
+  width: 0.375rem;
+  height: 1.75rem;
+  background: var(--color-tinta-suave);
+}
+.gancho svg { position: relative; }
+.gancho:active { transform: rotate(-3deg); }
+.gancho[aria-pressed="true"] { transform: translateY(0.75rem); }
+.ficha { transition: opacity 220ms ease-out; }
+
+/* Tatami: planchas de 2×1 con la junta a la vista */
+.tatami {
+  background-color: var(--color-tatami);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cpath fill='%23656b49' d='M0 0h180v360H0z'/%3E%3Cpath fill='%23575d3e' d='M0 0h360v3H0zM0 0h3v360H0zM180 0h3v360h-3zM180 180h180v3H180z'/%3E%3C/svg%3E");
+}
+html[data-sala] .tatami { background: none; }
+.parche {
+  padding: 0.3em 0.5em 0.25em;
+  background: var(--color-tinta);
+  color: #fff;
+  font-family: var(--fuente-letrero), sans-serif;
+  font-size: clamp(1.375rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.parche:nth-child(3n + 1) { background: var(--color-azul); }
+.parche:nth-child(4n) { background: var(--color-tatami); }
+
+/* Letras en relieve sobre el muro: mismo tono, un paso más oscuro */
+.relieve {
+  margin: -2rem 0 2rem;
+  color: #d3d9d6;
+  font-family: var(--fuente-letrero), sans-serif;
+  font-size: min(30vw, 22rem);
+  font-weight: 800;
+  line-height: 0.8;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Mesón: frente acanalado */
+.meson {
+  background: var(--color-azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath fill='%232159d6' d='M0 0h10v8H0z'/%3E%3C/svg%3E");
+  border-top: 0.75rem solid #fff;
+}
+
+.red svg { transition: transform 160ms ease-out; }
+
+/* Cinturón: el menú. Suelto cuelga en dos puntas; amarrado queda tenso y muestra las secciones. */
+.cinturon {
+  --alto: 3.75rem;
+  --costura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='10'%3E%3Cpath fill='%23000' fill-opacity='.2' d='M0 4h6v1.5H0z'/%3E%3C/svg%3E");
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  height: calc(var(--alto) + env(safe-area-inset-bottom));
+  overflow-x: clip;
+  color: #fff;
+  font-family: var(--fuente-letrero), sans-serif;
+}
+.cinturon .tira {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--tela) var(--costura);
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.cinturon .tira-izq { left: -2%; width: 54%; transform-origin: 0 50%; transform: rotate(9deg); }
+.cinturon .tira-der { right: -2%; width: 54%; transform-origin: 100% 50%; transform: rotate(-9deg); }
+.cinturon .barra {
+  position: absolute;
+  inset: 0 5% 0 auto;
+  display: flex;
+  width: 2.25rem;
+  justify-content: space-evenly;
+  background: #0d0e12;
+}
+.cinturon .barra i { width: 0.25rem; background: #fff; }
+.cinturon .nudo {
+  position: absolute;
+  top: -0.5rem;
+  left: calc(50% - 2.25rem);
+  width: 4.5rem;
+  height: calc(var(--alto) + 1rem);
+  background: var(--tela) var(--costura);
+  outline: 0.25rem solid #0d0e12;
+  transform: rotate(-8deg) scale(0);
+}
+.cinturon .nudo::before {
+  content: "";
+  position: absolute;
+  inset: 0 32%;
+  background: inherit;
+  outline: inherit;
+  transform: rotate(38deg);
+}
+.cinturon ul {
+  position: absolute;
+  inset: 0 3.25rem auto 0;
+  display: flex;
+  height: var(--alto);
+}
+.cinturon li {
+  flex: 1 1 auto;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.cinturon a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+/* La sección actual va envuelta en cinta blanca, como un grado */
+.cinturon a[aria-current] { background: #fff; color: var(--color-tinta); }
+.cinturon .amarrar {
+  position: absolute;
+  bottom: calc(100% - 1.25rem);
+  left: 50%;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  background: var(--color-tinta);
+  font-size: 1.625rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.cinturon .amarrar:active { transform: translateX(-50%) scale(0.97); }
+
+.cinturon[data-amarrado] .tira { transform: none; }
+.cinturon[data-amarrado] .nudo { animation: nudo 900ms 260ms both; }
+.cinturon[data-amarrado] li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(820ms + var(--i) * 50ms);
+}
+@keyframes nudo {
+  0% { transform: rotate(-30deg) scale(0); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  35% { transform: rotate(-8deg) scale(1); }
+  65% { transform: rotate(-8deg) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+  100% { transform: rotate(0) scaleX(6) scaleY(0.8); opacity: 0; }
+}
+
+/* En pantallas grandes el menú va arriba, sin cinturón */
+@media (min-width: 64rem) {
+  .cinturon { inset: 0 0 auto; height: auto; color: var(--color-tinta); }
+  .cinturon .tira, .cinturon .nudo, .cinturon .amarrar { display: none; }
+  .cinturon ul { position: static; justify-content: flex-end; gap: 0.25rem; padding: 1rem 2.5rem 0; }
+  .cinturon li { flex: none; opacity: 1; transform: none; }
+  .cinturon a { padding: 0 0.75rem; font-size: 1.625rem; }
+  .cinturon a[aria-current] { background: var(--tela); color: #fff; }
+  .cinturon[data-seccion="stack"], .cinturon[data-seccion="contacto"],
+  html[data-sala] .cinturon[data-seccion="entrada"] { color: #fff; }
+  html[data-sala] .cinturon:is([data-seccion="stack"], [data-seccion="contacto"]) { color: var(--color-tinta); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover { transform: translateY(-2px); }
+  .boton:active { transform: scale(0.97); }
+  .gancho:hover:not([aria-pressed="true"]) { transform: rotate(3deg); }
+  .red:hover svg { transform: translateX(4px); }
+}
+
+/* Sin JavaScript el cinturón parte amarrado, para que el menú se vea */
+@media (scripting: none) {
+  .cinturon .tira { transform: none; }
+  .cinturon li { opacity: 1; transform: none; }
+  .cinturon .amarrar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.dojo) { scroll-behavior: auto; }
+  .cinturon .tira, .cinturon li, .gancho, .boton, .ficha { transition: none; }
+  .cinturon[data-amarrado] .nudo { animation: none; }
+}
+
+.dojo :where(a, button):focus-visible { outline: 3px solid var(--color-azul); outline-offset: 3px; }
+.dojo .cinturon :is(a, button):focus-visible, .dojo .bg-noche :focus-visible { outline-color: #fff; outline-offset: -5px; }

@@ -1,27 +1,32 @@
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Projects } from "@/components/sections/Projects";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
-import { Navigation } from "@/components/sections/Navigation";
+import type { Viewport } from "next";
+import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { Cinturon } from "@/components/dojo/Cinturon";
+import { Sala } from "@/components/dojo/Sala";
+import { Contacto, Entrada, Proyectos, SobreMi, Stack } from "@/components/dojo/Secciones";
+import { cn } from "@/lib/utils";
 
-import { AIScanner } from "@/components/ui/AIScanner";
-import { TerminalIA } from "@/components/ui/TerminalIA";
+const texto = Sofia_Sans({ variable: "--fuente-texto", subsets: ["latin"] });
+const letrero = Sofia_Sans_Extra_Condensed({ variable: "--fuente-letrero", subsets: ["latin"], weight: "800" });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#e6eae7",
+};
 
 export default function Home() {
   return (
-    <>
-      <Navigation />
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
+    <div className={cn(texto.variable, letrero.variable, "dojo bg-muro font-texto text-tinta")}>
+      <Sala />
+      <main>
+        <Entrada />
+        <Proyectos />
+        <Stack />
+        <SobreMi />
+        <Contacto />
       </main>
-      <Footer />
-
-      <AIScanner />
-      <TerminalIA />
-    </>
+      <Cinturon />
+    </div>
   );
 }
