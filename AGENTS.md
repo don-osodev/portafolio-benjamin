@@ -29,7 +29,7 @@ El contenido del portafolio (información personal, proyectos, habilidades) se c
 
 | Tecnología | Versión | Uso |
 |---|---|---|
-| Next.js | 16.2.7 | App Router, static export |
+| Next.js | 16.5.3 | App Router, static export |
 | React | 19.2.4 | UI con Server Components por defecto |
 | TypeScript | ^5 | Tipado estricto (`strict: true`) |
 | Tailwind CSS | 4 | Estilos via `@import "tailwindcss"` y `@theme inline` |
@@ -68,7 +68,7 @@ src/
 │   ├── sections/             # Secciones de /clasico (Hero, About, Projects, Skills, Contact, Footer, Navigation)
 │   └── ui/                   # Componentes reutilizables (Container, Section, Badge, SocialIcons, AIScanner, TerminalIA)
 ├── lib/
-│   ├── kimono.ts             # Dibujo del kimono en píxeles, usado en SVG y en 3D
+│   ├── kimono.ts             # Kimono y personaje en píxeles, usados en SVG y en 3D
 │   ├── data.ts               # Datos del portafolio (info personal, proyectos, habilidades, tech stack)
 │   └── utils.ts              # Utilidad `cn()` para combinar clases de Tailwind
 └── types/

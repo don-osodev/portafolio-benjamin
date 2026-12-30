@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { CINTURON, PARCHES, PROJECTS, SECCIONES } from "@/lib/data";
-import { GI, KIMONO } from "@/lib/kimono";
+import { COLOR_PERSONAJE, GI, KIMONO, PERSONAJE } from "@/lib/kimono";
 
 // Sala del dojo en metros. La calle está en z > 0, la fachada en z = 0 y la sala va de z = 0 a z = -18.
 const ANCHO = 14;
@@ -295,18 +295,10 @@ export async function crearEscena(canvas: HTMLCanvasElement, forzar: boolean) {
   const relieve = palabra("BDONOSO", 0.15, 0.09, "#ffffff");
   relieve.position.set(0, 3.28, -FONDO);
   escena.add(relieve);
-  const personaje = await new THREE.TextureLoader().loadAsync("/dojo/personaje.png");
-  personaje.colorSpace = THREE.SRGBColorSpace;
-  personaje.magFilter = THREE.NearestFilter;
-  const recorte = (alto: number) =>
-    new THREE.Mesh(
-      new THREE.PlaneGeometry((alto * 120) / 112, alto),
-      new THREE.MeshBasicMaterial({ map: personaje, transparent: true, alphaTest: 0.5 })
-    );
   caja([1.7, 1.5, 0.08], [-2.35, 1, -FONDO + 0.05], mate("#10172b"));
   caja([1.58, 1.38, 0.02], [-2.35, 1, -FONDO + 0.1], new THREE.MeshBasicMaterial({ color: "#2563eb" }), false);
-  const retrato = recorte(1.2);
-  retrato.position.set(-2.35, 0.91, -FONDO + 0.12);
+  const retrato = bloques(PERSONAJE, 0.0293, 0.05, COLOR_PERSONAJE);
+  retrato.position.set(-2.35, 1.51, -FONDO + 0.11);
   escena.add(retrato);
 
   // cinturones en el muro derecho; el morado va más afuera
@@ -320,8 +312,8 @@ export async function crearEscena(canvas: HTMLCanvasElement, forzar: boolean) {
   caja([0.7, 1, 3], [4.7, 0.52, -3.2], mate("#2458d6"));
   for (let i = 0; i < 20; i++) caja([0.04, 0.94, 0.07], [4.34, 0.52, -4.62 + i * 0.15], mate("#1c49bb"), false);
   caja([0.9, 0.08, 3.2], [4.7, 1.06, -3.2], blanco);
-  const recepcionista = recorte(1.35);
-  recepcionista.position.set(5.5, 1.62, -3.1);
+  const recepcionista = bloques(PERSONAJE, 0.033, 0.16, COLOR_PERSONAJE);
+  recepcionista.position.set(5.5, 2.3, -3.1);
   recepcionista.rotation.y = -Math.PI / 2;
   escena.add(recepcionista);
 

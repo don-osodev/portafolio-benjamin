@@ -1,4 +1,4 @@
-// Kimono en pixel art, a la misma escala del avatar. Se usa como SVG en la página
+// Kimono en pixel art. Se usa como SVG en la página
 // y como vóxeles en la sala 3D. b base · s sombra · l línea · c solapa · p parche
 export const KIMONO = [
   "..................ssssssss..................",
@@ -48,3 +48,50 @@ export const GI = {
 } as const;
 
 export type ColorGi = keyof typeof GI;
+
+// La cara va en la misma grilla y con colores planos, igual que el kimono.
+// h pelo · j brillo · k trazo · f piel · g sombra · e oreja · m moretón · w ojo · n cuello · r lycra
+const CABEZA = [
+  "..................hhhhhhhh..................",
+  "................hhhhhhhhhhhh................",
+  "...............hhhhhhjjjjhhhh...............",
+  "..............hhhhhhjjjjjjhhhh..............",
+  "..............hhhhhhhhhhhhhhhh..............",
+  ".............hhhhhhhhhhhhhhkhhh.............",
+  ".............hhhhhhhhhhhhkkfkhh.............",
+  ".............hhkkkkhhkkkkffffkh.............",
+  ".............hkffffkkfffffffffh.............",
+  ".............hfkkffffffffffkkfh.............",
+  "...........eehffkkkkffffkkkkffhee...........",
+  "...........efgffwkkfffffmkkwmfgfe...........",
+  "...........efgffwkkwffffwkkwmfgfe...........",
+  "...........effgffwwffeeffwwmmgffe...........",
+  "............eeggffffffffffmmggee............",
+  "...............gfffkkkkkfffgg...............",
+  "...............ggfkfffffkfggg...............",
+  "................gggffffffggg................",
+  ".................gggggggggg.................",
+  "................clnnnnnnnnlc................",
+  ".............bcccclnnnnnnnlcclb.............",
+];
+
+/** Matías con el kimono puesto: la cabeza reemplaza el cuello vacío y la lycra tapa el escote. */
+export const PERSONAJE = [
+  ...CABEZA,
+  ...KIMONO.slice(3, 23).map((f) => f.replace(/l(\.+)l/, (_, v: string) => `l${"r".repeat(v.length)}l`)),
+];
+
+export const COLOR_PERSONAJE: Record<string, string> = {
+  ...GI.blanco,
+  p: "#2563eb",
+  h: "#264fa6",
+  j: "#3f72db",
+  k: "#17357a",
+  f: "#c3d3f7",
+  g: "#a3bbf0",
+  e: "#7f9de2",
+  m: "#7f9de2",
+  w: "#ffffff",
+  n: "#8aa6e6",
+  r: "#17357a",
+};

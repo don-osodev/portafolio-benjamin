@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PARCHES, PERSONAL_INFO, SKILLS } from "@/lib/data";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
-import { Kimono } from "./Kimono";
+import { Kimono, Personaje } from "./Kimono";
 import { Perchero } from "./Perchero";
 
 const REDES = [
@@ -34,13 +33,9 @@ export function Entrada() {
           </a>
         </div>
       </div>
-      <Image
-        src="/dojo/personaje.png"
-        alt="Matías en pixel art, con kimono blanco"
-        width={120}
-        height={112}
-        priority
-        className="pixelated absolute bottom-0 left-1/2 w-[min(112vw,54svh)] max-w-none -translate-x-1/2 lg:left-auto lg:right-10 lg:w-[min(46vw,80svh)] lg:translate-x-0 sala:hidden"
+      <Personaje
+        titulo="Matías en pixel art, con kimono blanco"
+        className="absolute bottom-0 left-1/2 w-[min(112vw,54svh)] max-w-none -translate-x-1/2 lg:left-auto lg:right-10 lg:w-[min(46vw,80svh)] lg:translate-x-0 sala:hidden"
       />
     </section>
   );
@@ -95,12 +90,9 @@ export function SobreMi() {
       <div className="relative px-5 lg:grid lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16 lg:px-10 sala:ml-[50vw] sala:mr-10 sala:block sala:bg-white sala:p-8">
         <div className="bg-white p-3 sala:hidden">
           <div className="overflow-hidden bg-azul pt-6">
-            <Image
-              src="/dojo/personaje.png"
-              alt="Retrato de Matías en pixel art"
-              width={120}
-              height={112}
-              className="pixelated mx-auto w-4/5 max-w-none"
+            <Personaje
+              titulo="Retrato de Matías en pixel art"
+              className="mx-auto w-4/5 max-w-none"
             />
           </div>
         </div>
@@ -134,12 +126,8 @@ export function Contacto() {
           {PERSONAL_INFO.email}
         </a>
       </div>
-      <Image
-        src="/dojo/personaje.png"
-        alt=""
-        width={120}
-        height={112}
-        className="pixelated -mb-6 ml-auto mr-5 mt-auto w-52 max-w-none sm:w-96 lg:-mt-40 lg:mr-10 lg:w-[30rem] sala:hidden"
+      <Personaje
+        className="-mb-6 ml-auto mr-5 mt-auto w-52 max-w-none pt-8 sm:w-96 lg:-mt-40 lg:pt-0 lg:mr-10 lg:w-[30rem] sala:hidden"
       />
       <div className="meson relative pt-6 sala:ml-10 sala:w-[32rem]">
         <ul className="flex flex-col gap-1 px-5 lg:flex-row lg:gap-10 lg:px-10 sala:gap-7 sala:px-8">
