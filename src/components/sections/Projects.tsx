@@ -92,7 +92,18 @@ export function Projects() {
                       className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
                     >
                       <ExternalLink className="h-4 w-4" />
-                      Visitar
+                      {project.liveUrl.includes("apps.apple.com") ? "App Store" : "Visitar"}
+                    </a>
+                  )}
+                  {project.playUrl && (
+                    <a
+                      href={project.playUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Google Play
                     </a>
                   )}
                 </div>

@@ -10,6 +10,7 @@ export interface Project {
   parche: string;
   githubUrl?: string;
   liveUrl?: string;
+  playUrl?: string;
   image?: string;
 }
 

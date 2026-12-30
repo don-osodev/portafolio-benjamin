@@ -96,7 +96,12 @@ export function Perchero() {
                   rel="noopener noreferrer"
                   className="boton mt-4 bg-azul text-white"
                 >
-                  {p.liveUrl.includes("apps.apple.com") ? "Ver en App Store" : `Visitar ${p.title.split(" — ")[0]}`}
+                  {p.liveUrl.includes("apps.apple.com") ? "App Store" : `Visitar ${p.title.split(" — ")[0]}`}
+                </a>
+              )}
+              {p.playUrl && (
+                <a href={p.playUrl} target="_blank" rel="noopener noreferrer" className="boton ml-3 mt-4 bg-azul text-white">
+                  Google Play
                 </a>
               )}
             </article>

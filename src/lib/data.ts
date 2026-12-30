@@ -61,9 +61,10 @@ export const PROJECTS: Project[] = [
     gi: "azul",
     parche: "#6bb35b",
     description:
-      "App móvil para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. Disponible en la App Store y en pruebas en Android.",
+      "App móvil para los alumnos de KILA Central: horario y reserva de clases, agenda, compra de planes, credencial de alumno, notificaciones push y panel de administración. Disponible en la App Store y en Google Play.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
     liveUrl: "https://apps.apple.com/cl/app/kila-collective/id6832151445",
+    playUrl: "https://play.google.com/store/apps/details?id=com.kilacollective.app",
     image: "/projects/kila-app.jpg",
   },
   {
