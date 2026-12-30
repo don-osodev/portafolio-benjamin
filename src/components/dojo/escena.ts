@@ -221,8 +221,10 @@ export async function crearEscena(canvas: HTMLCanvasElement, forzar: boolean) {
 
   // ---------- perchero: un kimono por proyecto ----------
   const metal = mate("#2a3145");
-  caja([0.05, 0.05, 11.2], [-6.25, 2.42, -8.1], metal);
-  for (const z of [-2.7, -8.1, -13.5]) caja([0.75, 0.05, 0.05], [-6.6, 2.42, z], metal);
+  const finBarra = zKimono(PROJECTS.length - 1) - 0.85;
+  const medioBarra = (finBarra - 2.5) / 2;
+  caja([0.05, 0.05, -2.5 - finBarra], [-6.25, 2.42, medioBarra], metal);
+  for (const z of [-2.7, medioBarra, finBarra + 0.2]) caja([0.75, 0.05, 0.05], [-6.6, 2.42, z], metal);
   const kimonos = PROJECTS.map((p, i) => {
     const grupo = new THREE.Group();
     const tela = bloques(KIMONO, PX, 0.1, { ...GI[p.gi], p: p.parche });

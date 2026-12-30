@@ -16,7 +16,7 @@ export const PERSONAL_INFO = {
 // Texto de "Sobre mí", el mismo en el dojo y en la versión clásica.
 export const SOBRE_MI = [
   "Soy desarrollador full stack: diseño la interfaz, programo el servidor y armo la base de datos. He hecho tiendas con pago en línea, sitios que cada cliente administra desde su propio panel y dos apps que ya están en la App Store.",
-  "Varios de mis proyectos son para la comunidad del jiu-jitsu, que también practico: Maitta y el sitio y la app de KILA Central.",
+  "Varios de mis proyectos son para la comunidad del jiu-jitsu, que también practico: los sitios y las apps de Maitta y de KILA Central.",
   "Uso IA (LLMs) como herramienta de trabajo para programar más rápido y con mejor calidad.",
 ] as const;
 
@@ -68,14 +68,25 @@ export const PROJECTS: Project[] = [
     image: "/projects/kila-app.jpg",
   },
   {
+    id: "maitta-web",
+    title: "Maitta — Sitio web",
+    gi: "negro",
+    parche: "#ffffff",
+    description:
+      "Página de la app Maitta: presenta cada función con ejemplos y avanza por los colores de los cinturones, de blanco a negro. Incluye un armador para probar cómo quedaría tu historia de Instagram y un personaje que sigue el cursor con los ojos.",
+    tags: ["Next.js", "React", "TypeScript", "CSS"],
+    liveUrl: "https://maitta.cl/",
+    image: "/projects/maitta-web.jpg",
+  },
+  {
     id: "maitta",
-    title: "Maitta",
+    title: "Maitta — App",
     gi: "blanco",
     parche: "#d8432b",
     description:
       "App gratuita para la comunidad de BJJ en Chile: registro de entrenos con racha semanal, open mats de academias verificadas con reserva de cupos, graduaciones validadas por profes e historias para Instagram. Disponible en la App Store y pronto en Google Play.",
     tags: ["Expo", "React Native", "TypeScript", "Supabase"],
-    liveUrl: "https://maitta.cl/",
+    liveUrl: "https://apps.apple.com/cl/app/maitta/id6835021414",
     image: "/projects/maitta.jpg",
   },
   {
