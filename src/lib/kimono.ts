@@ -115,3 +115,24 @@ export const BUG = [
 ];
 
 export const COLOR_BUG: Record<string, string> = { r: "#d3222a", o: "#8f1418", k: "#0d0e12", w: "#ffffff" };
+
+// Un par de zoris visto desde arriba, para el contador de visitas. a suela · b tira
+export const ZORIS = [
+  ".aaa...aaa.",
+  "aaaaa.aaaaa",
+  "aabaa.aabaa",
+  "ababa.ababa",
+  "baaab.baaab",
+  "aaaaa.aaaaa",
+  "aaaaa.aaaaa",
+  "aaaaa.aaaaa",
+  "aaaaa.aaaaa",
+  "aaaaa.aaaaa",
+  "aaaaa.aaaaa",
+  ".aaa...aaa.",
+] as const;
+
+export const COLOR_ZORIS = {
+  paja: { a: "#ecdcae", b: "#10172b" },
+  tuyo: { a: "#ffffff", b: "#5b2c8c" },
+} as const;

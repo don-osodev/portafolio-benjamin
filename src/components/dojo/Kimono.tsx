@@ -1,4 +1,4 @@
-import { BUG, COLOR_BUG, COLOR_PERSONAJE, GI, KIMONO, PERSONAJE, type ColorGi } from "@/lib/kimono";
+import { BUG, COLOR_BUG, COLOR_PERSONAJE, COLOR_ZORIS, GI, KIMONO, PERSONAJE, ZORIS, type ColorGi } from "@/lib/kimono";
 
 // Un path por color: cada tramo horizontal de píxeles iguales es un rectángulo.
 function trazar(filas: readonly string[]) {
@@ -14,6 +14,7 @@ function trazar(filas: readonly string[]) {
 const TRAZOS_KIMONO = trazar(KIMONO);
 const TRAZOS_PERSONAJE = trazar(PERSONAJE);
 const TRAZOS_BUG = trazar(BUG);
+const TRAZOS_ZORIS = trazar(ZORIS);
 
 interface KimonoProps {
   gi: ColorGi;
@@ -55,6 +56,17 @@ export function Bug({ className }: { className?: string }) {
     <svg viewBox="0 0 13 12" shapeRendering="crispEdges" aria-hidden className={className}>
       {TRAZOS_BUG.map(([letra, d]) => (
         <path key={letra} d={d} fill={COLOR_BUG[letra]} />
+      ))}
+    </svg>
+  );
+}
+
+export function Zoris({ color, className }: { color: keyof typeof COLOR_ZORIS; className?: string }) {
+  const colores: Record<string, string> = COLOR_ZORIS[color];
+  return (
+    <svg viewBox="0 0 11 12" shapeRendering="crispEdges" aria-hidden className={className}>
+      {TRAZOS_ZORIS.map(([letra, d]) => (
+        <path key={letra} d={d} fill={colores[letra]} />
       ))}
     </svg>
   );

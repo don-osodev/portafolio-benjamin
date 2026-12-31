@@ -3,6 +3,7 @@ import { PERSONAL_INFO, SKILLS, SOBRE_MI, TECH_STACK } from "@/lib/data";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { Bug, Kimono, Personaje } from "./Kimono";
 import { Perchero } from "./Perchero";
+import { Visitas } from "./Visitas";
 
 const REDES = [
   { nombre: "LinkedIn", href: PERSONAL_INFO.linkedin, Icono: LinkedinIcon },
@@ -159,6 +160,7 @@ export function Contacto() {
           <Link href="/clasico" className="font-bold underline underline-offset-4">
             Ver la versión clásica
           </Link>
+          <Visitas />
         </footer>
       </div>
     </section>
