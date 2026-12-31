@@ -3,12 +3,11 @@
 import { Mail } from "lucide-react";
 import { PERSONAL_INFO } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
-import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 
 const SOCIAL_LINKS = [
   { name: "GitHub", href: PERSONAL_INFO.github, icon: GithubIcon },
   { name: "LinkedIn", href: PERSONAL_INFO.linkedin, icon: LinkedinIcon },
-  { name: "Instagram", href: PERSONAL_INFO.instagram, icon: InstagramIcon },
 ] as const;
 
 export function Contact() {

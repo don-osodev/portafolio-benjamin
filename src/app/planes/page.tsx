@@ -3,7 +3,6 @@ import { Mail } from "lucide-react";
 import { PERSONAL_INFO } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -111,15 +110,6 @@ export default function PlanesPage() {
             >
               <Mail className="h-4 w-4 text-accent" />
               {PERSONAL_INFO.email}
-            </a>
-            <a
-              href={PERSONAL_INFO.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted transition-all hover:border-accent hover:text-foreground"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              Instagram
             </a>
           </div>
         </div>

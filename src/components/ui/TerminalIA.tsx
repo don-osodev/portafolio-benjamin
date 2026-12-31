@@ -14,7 +14,7 @@ const COMMANDS: Record<string, string> = {
 
   skills: `Tech Stack principal:\n${TECH_STACK.map((t) => `  • ${t}`).join("\n")}`,
 
-  contacto: `Email: ${PERSONAL_INFO.email}\nLinkedIn: ${PERSONAL_INFO.linkedin}\nGitHub: ${PERSONAL_INFO.github}\nInstagram: ${PERSONAL_INFO.instagram}`,
+  contacto: `Email: ${PERSONAL_INFO.email}\nLinkedIn: ${PERSONAL_INFO.linkedin}\nGitHub: ${PERSONAL_INFO.github}`,
 
   experiencia: `Especialidades:\n  • Tiendas online con pago en línea\n  • Sitios con panel de administración\n  • Apps móviles con React Native\n  • Bases de datos con Supabase`,
 };

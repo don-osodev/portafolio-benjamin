@@ -10,7 +10,6 @@ export const PERSONAL_INFO = {
   location: "Chile",
   github: "https://github.com/don-osodev",
   linkedin: "https://www.linkedin.com/in/matiasguajardodonoso/",
-  instagram: "https://www.instagram.com/aracnojitsu/",
 } as const;
 
 // Texto de "Sobre mí", el mismo en el dojo y en la versión clásica.

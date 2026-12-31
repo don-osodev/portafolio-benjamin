@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PERSONAL_INFO, SKILLS, SOBRE_MI, TECH_STACK } from "@/lib/data";
-import { GithubIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { Bug, Kimono, Personaje } from "./Kimono";
 import { Perchero } from "./Perchero";
 import { Visitas } from "./Visitas";
@@ -8,7 +8,6 @@ import { Visitas } from "./Visitas";
 const REDES = [
   { nombre: "LinkedIn", href: PERSONAL_INFO.linkedin, Icono: LinkedinIcon },
   { nombre: "GitHub", href: PERSONAL_INFO.github, Icono: GithubIcon },
-  { nombre: "Instagram", href: PERSONAL_INFO.instagram, Icono: InstagramIcon },
 ] as const;
 
 const TAMBIEN = SKILLS.map((s) => s.name).filter(

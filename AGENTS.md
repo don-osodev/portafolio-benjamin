@@ -177,7 +177,7 @@ className={cn("base-class", condition && "conditional-class", className)}
 2. **Hero** — pantalla completa con avatar pixel art, nombre, título, descripción y CTAs.
 3. **About** — grid con tarjeta principal de bio + tarjetas laterales de Tech Stack y Enfoque.
 4. **Projects** — grid de proyectos. El primer proyecto (`index === 0`) es destacado (`sm:col-span-2 lg:col-span-2 lg:row-span-2`).
-5. **Contact** — CTA de email + links sociales (GitHub, LinkedIn, Instagram).
+5. **Contact** — CTA de email + links sociales (GitHub, LinkedIn).
 6. **Footer** — copyright con año dinámico.
 
 ### Widgets flotantes
